@@ -1,0 +1,292 @@
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default: Royal Burgundy Modern Palette (Bukan Biru / Neon) */
+  --brand-primary: #881337;
+  --brand-accent: #9f1239;
+  --brand-50: #fff1f2;
+  --brand-100: #ffe4e6;
+  --brand-200: #fecdd3;
+  --brand-300: #fda4af;
+  --brand-400: #fb7185;
+  --brand-500: #e11d48;
+  --brand-600: #be123c;
+  --brand-700: #9f1239;
+  --brand-800: #881337;
+  --brand-900: #4c0519;
+
+  /* Card Outlines: Tebal, Solid, Terinspirasi Google Material 3 */
+  --card-border: #d0d7de;
+  --card-border-thick: 2px solid #d0d7de;
+  --card-bg: #ffffff;
+}
+
+/* Burgundy Luxury Theme */
+[data-theme="burgundy"] {
+  --brand-primary: #881337;
+  --brand-accent: #9f1239;
+  --brand-50: #fff1f2;
+  --brand-100: #ffe4e6;
+  --brand-200: #fecdd3;
+  --brand-300: #fda4af;
+  --brand-400: #fb7185;
+  --brand-500: #e11d48;
+  --brand-600: #be123c;
+  --brand-700: #9f1239;
+  --brand-800: #881337;
+  --brand-900: #4c0519;
+}
+
+/* Google Green / Emerald Theme */
+[data-theme="emerald"] {
+  --brand-primary: #188038; /* Google Green RGB */
+  --brand-accent: #137333;
+  --brand-50: #e6f4ea;
+  --brand-100: #ceead6;
+  --brand-200: #a8dab5;
+  --brand-300: #81c995;
+  --brand-400: #5bb974;
+  --brand-500: #34a853;
+  --brand-600: #188038;
+  --brand-700: #137333;
+  --brand-800: #0d652d;
+  --brand-900: #0b5124;
+}
+
+/* Google Amber / Prestige Gold Theme */
+[data-theme="gold"] {
+  --brand-primary: #b45309; /* Rich Amber Gold */
+  --brand-accent: #d97706;
+  --brand-50: #fef7e0;
+  --brand-100: #feefc3;
+  --brand-200: #fde293;
+  --brand-300: #fdd663;
+  --brand-400: #fbbc04;
+  --brand-500: #f9ab00;
+  --brand-600: #e37400;
+  --brand-700: #b45309;
+  --brand-800: #92400e;
+  --brand-900: #78350f;
+}
+
+/* Google Slate Minimalist */
+[data-theme="titanium"] {
+  --brand-primary: #3c4043;
+  --brand-accent: #202124;
+  --brand-50: #f8f9fa;
+  --brand-100: #f1f3f4;
+  --brand-200: #e8eaed;
+  --brand-300: #dadce0;
+  --brand-400: #bdc1c6;
+  --brand-500: #5f6368;
+  --brand-600: #3c4043;
+  --brand-700: #202124;
+  --brand-800: #171717;
+  --brand-900: #0d0d0d;
+}
+
+/* ============================================================================== */
+/* GOOGLE MATERIAL & THICK CRISP CARD OUTLINES (Bukan Neon / Fuzzy)                */
+/* ============================================================================== */
+.glass-panel {
+  background: #ffffff;
+  border: 2px solid #d0d7de;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.08), 0 2px 6px 2px rgba(60, 64, 67, 0.04);
+}
+
+.dark .glass-panel,
+html.dark .glass-panel {
+  background: #18191c;
+  border: 2px solid #2e3238;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 2px 6px 2px rgba(0, 0, 0, 0.25);
+}
+
+.glass-modal {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.2);
+}
+
+.dark .glass-modal,
+html.dark .glass-modal {
+  background: #18191c;
+  border: 2px solid #383c44;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6);
+}
+
+/* Edge & Emboss Card dengan Border Tebal Keren */
+.edge-card {
+  border: 2px solid #d0d7de;
+  box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.1), 0 4px 8px 3px rgba(60, 64, 67, 0.04);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .edge-card,
+html.dark .edge-card {
+  border: 2px solid #2e3238;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 4px 8px 3px rgba(0, 0, 0, 0.2);
+}
+
+.edge-card:hover {
+  border-color: var(--brand-primary);
+}
+
+/* Button Fisik */
+.emboss-btn {
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.2);
+  transition: all 0.12s ease;
+}
+
+.emboss-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Print Media Formatting (Thermal Pass 1-Page 58mm & 80mm) */
+@media print {
+  @page {
+    size: auto;
+    margin: 0mm;
+  }
+  
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .printable-area, .printable-area * {
+    visibility: visible;
+  }
+
+  .printable-area {
+    position: absolute;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    top: 0 !important;
+    width: 78mm !important;
+    max-width: 78mm !important;
+    margin: 0 auto !important;
+    padding: 4mm 3mm !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .printable-area.full-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    transform: none !important;
+    left: 0 !important;
+    padding: 8mm !important;
+  }
+
+  header, aside, nav, button, .no-print {
+    display: none !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+/* Google RGB Animated Border & Aura */
+@keyframes spinRgb {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-rgb {
+  animation: spinRgb 3s linear infinite;
+}
+
+.google-rgb-gradient {
+  background: conic-gradient(from 0deg, #ea4335, #fbbc05, #34a853, #4285f4, #ea4335);
+}
+
+/* Smooth Navigation Cursor Glow */
+.nav-item-active-glow {
+  box-shadow: 0 0 15px -3px rgba(180, 83, 9, 0.25);
+}
+
+/* Shimmer Skeleton Animation */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.12) 20%,
+    rgba(255, 255, 255, 0.25) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmer 1.8s infinite;
+  content: '';
+}
+
+.dark .animate-shimmer::after {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.04) 20%,
+    rgba(255, 255, 255, 0.08) 60%,
+    rgba(255, 255, 255, 0)
+  );
+}
+
+/* Card Hover Microinteraction */
+.card-hover-interactive {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card-hover-interactive:hover {
+  transform: translateY(-4px) scale(1.01);
+}
