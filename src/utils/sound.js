@@ -1,7 +1,4 @@
-// ==============================================================================
-// NAVIKA AUDIO SYNTHESIZER (Web Audio API)
-// Efek suara taktil POS & Navigasi tanpa perlu file eksternal (Ringan, Cepat, Zero Dependency)
-// ==============================================================================
+// Synthesizer efek suara UI & POS berbasis Web Audio API (tanpa dependensi eksternal)
 
 class SoundEngine {
   constructor() {
@@ -38,39 +35,7 @@ class SoundEngine {
     } catch (e) {}
   }
 
-  // Suara Kasir Register "Cha-Ching" saat Checkout Selesai!
-  playCashChime() {
-    try {
-      this.init()
-      if (!this.ctx) return
-      const now = this.ctx.currentTime
-      // Nada 1
-      const osc1 = this.ctx.createOscillator()
-      const gain1 = this.ctx.createGain()
-      osc1.type = 'triangle'
-      osc1.frequency.setValueAtTime(587.33, now) // D5
-      gain1.gain.setValueAtTime(0.12, now)
-      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.25)
-      osc1.connect(gain1)
-      gain1.connect(this.ctx.destination)
-      osc1.start(now)
-      osc1.stop(now + 0.25)
-
-      // Nada 2 (Harmoni Tingkat Tinggi)
-      const osc2 = this.ctx.createOscillator()
-      const gain2 = this.ctx.createGain()
-      osc2.type = 'sine'
-      osc2.frequency.setValueAtTime(1174.66, now + 0.08) // D6
-      gain2.gain.setValueAtTime(0.14, now + 0.08)
-      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.45)
-      osc2.connect(gain2)
-      gain2.connect(this.ctx.destination)
-      osc2.start(now + 0.08)
-      osc2.stop(now + 0.45)
-    } catch (e) {}
-  }
-
-  // Suara Melodi Splash Screen Halaman Depan (Startup Tone / Mesin Kendaraan Navika)
+  // Melodi startup splash screen
   playSplashSound() {
     try {
       this.init()

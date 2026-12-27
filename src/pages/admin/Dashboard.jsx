@@ -1,16 +1,11 @@
 import React, { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
 import { 
   TrendingUp, 
   DollarSign, 
   ShoppingBag, 
   Package, 
-  Users, 
   Clock, 
-  ArrowUpRight, 
-  CreditCard, 
   Sparkles,
-  Store,
   ChevronRight
 } from 'lucide-react'
 import { GlassCard } from '../../components/ui/GlassCard'

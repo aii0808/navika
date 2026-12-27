@@ -3,15 +3,9 @@ import {
   FileText, 
   Download, 
   Trash2, 
-  Calendar, 
   Filter, 
-  DollarSign, 
-  TrendingUp, 
-  Printer, 
   AlertTriangle,
-  CheckCircle,
-  RefreshCw,
-  Layers
+  CheckCircle
 } from 'lucide-react'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { Button } from '../../components/ui/Button'
@@ -29,9 +23,8 @@ export const FinancialReport = ({ onPrintDocument }) => {
   const [shifts, setShifts] = useState([])
   const [loading, setLoading] = useState(true)
 
-  // Filters
-  const [periodFilter, setPeriodFilter] = useState('all') // 'today', 'weekly', 'monthly', 'all'
-  const [categoryFilter, setCategoryFilter] = useState('ALL')
+  // Filter periode laporan
+  const [periodFilter, setPeriodFilter] = useState('all')
 
   // Reset Modal State
   const [isResetModalOpen, setIsResetModalOpen] = useState(false)
@@ -63,7 +56,6 @@ export const FinancialReport = ({ onPrintDocument }) => {
   const filteredTransactions = transactions.filter(tx => {
     const txDate = new Date(tx.created_at)
     
-    // 1. Filter Periode
     if (periodFilter === 'today') {
       const isToday = txDate.toDateString() === now.toDateString()
       if (!isToday) return false
@@ -73,12 +65,6 @@ export const FinancialReport = ({ onPrintDocument }) => {
     } else if (periodFilter === 'monthly') {
       const diffDays = (now - txDate) / (1000 * 60 * 60 * 24)
       if (diffDays > 30) return false
-    }
-
-    // 2. Filter Kategori Produk
-    if (categoryFilter !== 'ALL') {
-      const hasCategory = tx.items?.some(i => (i.category || i.metadata?.category || 'Umum') === categoryFilter)
-      if (!hasCategory) return false
     }
 
     return true

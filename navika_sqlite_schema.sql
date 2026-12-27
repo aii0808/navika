@@ -151,7 +151,7 @@ VALUES
 ('usr-fnb-kasir', 'toko-fnb', 'kasir', 'Siti Rahma (Kasir F&B)', 'kasir.fnb@navika.id', '123456', datetime('now')),
 ('usr-retail-owner', 'toko-retail', 'owner', 'Dinda Permata (Owner Fashion)', 'owner.retail@navika.id', '123456', datetime('now')),
 ('usr-retail-kasir', 'toko-retail', 'kasir', 'Budi Santoso (Kasir Fashion)', 'kasir.retail@navika.id', '123456', datetime('now')),
-('usr-laundry-owner', 'toko-laundry', 'owner', 'Rina Wulandari (Owner Laundry)', 'owner.laundry@navika.id', '123456', datetime('now'));
+('usr-jasa-owner', 'toko-laundry', 'owner', 'Hendra Saputra (Owner Laundry & Servis)', 'owner.jasa@navika.id', '123456', datetime('now'));
 
 -- Seed Produk F&B
 INSERT OR REPLACE INTO produk (id, toko_id, nama, tipe, harga, stok, kategori, sku, unit, ikon, dibuat_pada)

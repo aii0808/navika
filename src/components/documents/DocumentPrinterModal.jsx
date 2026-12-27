@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { Printer, Download, X, FileText, CheckCircle, Store, Truck, Stamp } from 'lucide-react'
+import { Printer, Stamp } from 'lucide-react'
 import { Modal } from '../ui/Modal'
 import { Button } from '../ui/Button'
 import { useAuth } from '../../hooks/useAuth'
@@ -63,9 +63,7 @@ export const DocumentPrinterModal = ({
           ref={printRef}
           className={`printable-area ${documentType === 'receipt' ? 'thermal-receipt' : 'full-page'} p-6 sm:p-8 rounded-2xl bg-white text-slate-900 border border-slate-300 shadow-md font-sans text-xs sm:text-sm overflow-hidden`}
         >
-          {/* ======================================================== */}
-          {/* TIPE 1: SURAT JALAN PENGIRIMAN / LOGISTIK (Retail & Antar)*/}
-          {/* ======================================================== */}
+          {/* Surat Jalan Pengiriman */}
           {documentType === 'delivery_order' && (
             <div className="space-y-5">
               {/* Kop Dokumen */}
@@ -174,9 +172,7 @@ export const DocumentPrinterModal = ({
             </div>
           )}
 
-          {/* ======================================================== */}
-          {/* TIPE 2: KWITANSI RESMI (Jasa, Layanan, Grosir)           */}
-          {/* ======================================================== */}
+          {/* Kwitansi Resmi */}
           {documentType === 'invoice' && (
             <div className="space-y-4">
               {/* Header Kwitansi */}
@@ -239,9 +235,7 @@ export const DocumentPrinterModal = ({
             </div>
           )}
 
-          {/* ======================================================== */}
-          {/* TIPE 3: STRUK KASIR THERMAL (POS & F&B Kafe)              */}
-          {/* ======================================================== */}
+          {/* Struk Kasir Thermal */}
           {documentType === 'receipt' && (
             <div className="max-w-xs mx-auto font-mono text-xs space-y-3 text-slate-800">
               <div className="text-center border-b border-dashed border-slate-400 pb-2">

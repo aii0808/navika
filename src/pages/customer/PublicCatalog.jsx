@@ -11,8 +11,6 @@ import {
   Trash2, 
   MessageCircle, 
   Navigation, 
-  Clock, 
-  Check, 
   ArrowRight,
   ExternalLink,
   Store,
@@ -25,8 +23,6 @@ import {
   Shirt,
   Wrench
 } from 'lucide-react'
-import { GlassCard } from '../../components/ui/GlassCard'
-import { Button } from '../../components/ui/Button'
 import { Badge } from '../../components/ui/Badge'
 import { NavikaLogo } from '../../components/ui/NavikaLogo'
 import { CategoryIcon } from '../../components/ui/CategoryIcon'
@@ -72,11 +68,8 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
   const [customerName, setCustomerName] = useState('')
   const [customerAddress, setCustomerAddress] = useState('')
   const [customerNotes, setCustomerNotes] = useState('')
-  const [orderMode, setOrderMode] = useState('delivery') // 'delivery' | 'pickup'
+  const [orderMode, setOrderMode] = useState('delivery')
 
-  const storeLat = activeStore.lat
-  const storeLng = activeStore.lng
-  const storeAddress = activeStore.address
   const storePhone = activeStore.phone
 
   // Muat Produk Berdasarkan Toko / Jenis Usaha Terpilih
@@ -255,9 +248,7 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
 
       {/* Main Content Showcase */}
       <main className="flex-1 max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-6">
-        {/* ============================================================================== */}
-        {/* MULTI-BUSINESS DIRECTORY SWITCHER: GANTI KATALOG BERDASARKAN JENIS USAHA       */}
-        {/* ============================================================================== */}
+        {/* Pengalih direktori multi-usaha */}
         <div className="p-4 rounded-3xl bg-white dark:bg-[#18191c] border-2 border-slate-300 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-brand-500/15 text-brand-700 dark:text-brand-300 flex items-center justify-center border border-brand-500/30 flex-shrink-0">
@@ -304,9 +295,7 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
           </div>
         </div>
 
-        {/* ============================================================================== */}
-        {/* HERO SHOWCASE: IDENTITAS TOKO + KARTU PETA DIGITAL MARKETING PAYAKUMBUH        */}
-        {/* ============================================================================== */}
+        {/* Profil toko & kartu lokasi peta */}
         {(activeStore.promo_banner || tenant?.metadata?.promo_banner) && (
           <div className="p-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-brand-500/15 to-emerald-500/15 border-2 border-amber-500/30 flex items-center gap-3 text-xs font-bold text-amber-950 dark:text-amber-200 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping flex-shrink-0" />
@@ -402,9 +391,7 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
           </div>
         </div>
 
-        {/* ============================================================================== */}
-        {/* SEARCH & FILTER KATEGORI KATALOG                                               */}
-        {/* ============================================================================== */}
+        {/* Pencarian & filter kategori */}
         <div className="space-y-3.5 pt-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -461,9 +448,7 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
           </div>
         </div>
 
-        {/* ============================================================================== */}
-        {/* GRID KATALOG PRODUK: MICROINTERACTION CARD HOVER, HIGH CONTRAST, ANTI-TEXTLESS */}
-        {/* ============================================================================== */}
+        {/* Grid katalog produk */}
         {loading ? (
           <SkeletonList count={6} />
         ) : filteredProducts.length === 0 ? (
@@ -599,9 +584,7 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
         )}
       </main>
 
-      {/* ============================================================================== */}
-      {/* FLOATING CART TRAY (MUNCUL OTOMATIS SAAT ADA PRODUK DIPILIH)                    */}
-      {/* ============================================================================== */}
+      {/* Keranjang belanja melayang */}
       <AnimatePresence>
         {cart.length > 0 && (
           <motion.div
@@ -650,9 +633,7 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
         )}
       </AnimatePresence>
 
-      {/* ============================================================================== */}
-      {/* MODAL KONFIRMASI PEMESANAN PELANGGAN                                           */}
-      {/* ============================================================================== */}
+      {/* Modal konfirmasi pesanan WhatsApp */}
       <AnimatePresence>
         {isOrderModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">

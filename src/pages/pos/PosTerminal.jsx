@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { 
   Search, 
   ShoppingCart, 
@@ -9,16 +9,11 @@ import {
   DollarSign, 
   Clock, 
   Package, 
-  AlertCircle,
-  Receipt,
   MinusCircle,
   Utensils,
   ShoppingBag,
   Truck,
-  Percent,
-  Check,
-  User,
-  MessageSquare
+  Check
 } from 'lucide-react'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { Button } from '../../components/ui/Button'
@@ -200,9 +195,7 @@ export const PosTerminal = ({ onPrintDocument }) => {
       {/* Main Layout: Kiri Grid Produk + Kanan Floating Cart Panel */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         
-        {/* ========================================================== */}
-        {/* KIRI: GRID PRODUK DENGAN OUTLINE TEBAL BERGAYA GOOGLE      */}
-        {/* ========================================================== */}
+        {/* Grid katalog produk */}
         <div className="lg:col-span-7 xl:col-span-8 space-y-4">
           
           {/* Order Type Tabs (Dine In / Take Away / Delivery) */}
@@ -347,9 +340,7 @@ export const PosTerminal = ({ onPrintDocument }) => {
           )}
         </div>
 
-        {/* ========================================================== */}
-        {/* KANAN: FLOATING CART PANEL DENGAN FITUR REALITAS LENGKAP    */}
-        {/* ========================================================== */}
+        {/* Panel keranjang belanja */}
         <div className="lg:col-span-5 xl:col-span-4 sticky top-20">
           <GlassCard className="p-5 flex flex-col justify-between min-h-[580px] shadow-google-md border-2 border-slate-300 dark:border-slate-800">
             <div>
@@ -537,7 +528,7 @@ export const PosTerminal = ({ onPrintDocument }) => {
                 onClick={() => setIsCheckoutModal(true)}
                 icon={DollarSign}
               >
-                Bayar Sekarang (Fase 4 Checkout)
+                Bayar Sekarang
               </Button>
             </div>
           </GlassCard>

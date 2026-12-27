@@ -14,8 +14,7 @@ import {
   saveDeliveryToSQLite,
   updateDeliveryStatusInSQLite,
   clearDeliveriesInSQLite,
-  resetFinancialDataInSQLite,
-  getSqliteDB
+  resetFinancialDataInSQLite
 } from './sqlite'
 import { BUSINESS_PRESETS } from './businessTemplates'
 
@@ -65,52 +64,7 @@ if (!localStorage.getItem('navika_tenant')) {
   setLocalData('transactions', [])
 }
 
-// ==========================================
-// 1. TENANT & PENGATURAN TOKO
-// ==========================================
-export const getTenantData = async () => {
-  try {
-    const db = await getSqliteDB()
-    const res = db.exec(`SELECT * FROM toko LIMIT 1`)
-    if (res && res.length > 0 && res[0].values.length > 0) {
-      const cols = res[0].columns
-      const row = res[0].values[0]
-      const t = {}
-      cols.forEach((c, idx) => { t[c] = row[idx] })
-
-      const tenantObj = {
-        id: t.id,
-        name: t.nama_usaha,
-        business_category: t.kategori_usaha,
-        theme_color: t.warna_tema,
-        is_dark_mode: Boolean(t.mode_gelap),
-        currency: t.mata_uang || 'IDR',
-        metadata: {
-          address: t.alamat,
-          phone: t.telepon,
-          tagline: t.tagline,
-          receipt_footer: t.catatan_struk,
-          promo_banner: t.teks_promo,
-          logo_url: t.logo_url,
-          payment: {
-            bank_name: t.nama_bank,
-            bank_account_number: t.no_rekening,
-            bank_account_holder: t.pemilik_rekening,
-            ewallet_name: t.ewallet_name,
-            ewallet_number: t.ewallet_number,
-            qrisImage: t.qris_image
-          }
-        }
-      }
-      setLocalData('tenant', tenantObj)
-      return tenantObj
-    }
-  } catch (err) {
-    console.warn('Gagal ambil data toko dari SQLite:', err)
-  }
-  return getLocalData('tenant', INITIAL_SEED.tenant)
-}
-
+// Pengaturan Toko
 export const updateTenantData = async (tenantData) => {
   setLocalData('tenant', tenantData)
   try {
@@ -121,9 +75,7 @@ export const updateTenantData = async (tenantData) => {
   return tenantData
 }
 
-// ==========================================
-// 2. PRODUK & INVENTORI
-// ==========================================
+// Produk & Inventori
 export const getProducts = async (tenantId) => {
   try {
     const prods = await getProductsFromSQLite(tenantId)
@@ -185,9 +137,7 @@ export const deleteProduct = async (id) => {
   return true
 }
 
-// ==========================================
-// 3. SHIFT KASIR (LACI KAS)
-// ==========================================
+// Shift Kasir (Laci Kas)
 export const getActiveShift = async (cashierId) => {
   try {
     const active = await getActiveShiftFromSQLite(cashierId)
@@ -310,9 +260,7 @@ export const closeShift = async ({ shiftId, endCash, expectedCash, difference })
   return closedShift
 }
 
-// ==========================================
-// 4. TRANSAKSI POS & CHECKOUT
-// ==========================================
+// Transaksi POS & Checkout
 export const createTransaction = async ({
   id,
   cashierId,
@@ -407,9 +355,7 @@ export const getTransactions = async () => {
   return getLocalData('transactions', [])
 }
 
-// ==========================================
-// 5. PENGIRIMAN & LOGISTIK KURIR
-// ==========================================
+// Pengiriman & Logistik Kurir
 export const getDeliveryOrders = async () => {
   try {
     const list = await getDeliveriesFromSQLite()
@@ -447,9 +393,7 @@ export const clearDeliveryOrders = async () => {
   } catch (e) {}
 }
 
-// ==========================================
-// 6. RESET DATA KEUANGAN
-// ==========================================
+// Reset Data Keuangan
 export const resetFinancialData = async () => {
   setLocalData('transactions', [])
   setLocalData('shifts', [])

@@ -5,7 +5,6 @@ export const useAuth = () => {
 
   const isOwner = currentUser?.role === 'owner'
   const isKasir = currentUser?.role === 'kasir'
-  const isAdminGudang = currentUser?.role === 'admin_gudang'
 
   return {
     currentUser,
@@ -13,7 +12,6 @@ export const useAuth = () => {
     isAuthenticated,
     isOwner,
     isKasir,
-    isAdminGudang,
     login,
     logout,
     updateTenant

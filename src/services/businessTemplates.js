@@ -1,7 +1,4 @@
-// ==============================================================================
-// TEMPLATE MASTER DATA PER JENIS USAHA (F&B, RETAIL, LAUNDRY, BAKERY, SERVICE)
-// Solusi Realistis Multi-Tenant Universal Micro-ERP NAVIKA by Ari Suandi Putra
-// ==============================================================================
+// Preset master data multi-usaha (F&B, Retail, Laundry, Bakery, Service)
 
 export const BUSINESS_PRESETS = {
   fnb: {

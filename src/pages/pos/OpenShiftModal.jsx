@@ -57,8 +57,7 @@ export const OpenShiftModal = ({ isOpen, onShiftOpened }) => {
         <div className="p-3.5 rounded-2xl bg-brand-500/15 border border-brand-500/25 flex items-start gap-3">
           <ShieldAlert className="w-5 h-5 text-brand-600 dark:text-brand-400 flex-shrink-0 mt-0.5" />
           <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-            Sesuai alur blueprint Navika, kasir wajib mencatat modal kas kecil (float) untuk kembalian pelanggan. 
-            Nominal ini akan diaudit otomatis saat closing shift.
+            Catat modal awal laci kasir (float) sebelum transaksi. Nominal ini diaudit otomatis saat tutup shift.
           </p>
         </div>
 

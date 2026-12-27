@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Clock, CheckCircle, AlertTriangle, User, Calendar, ShieldCheck, DollarSign, ArrowUpRight } from 'lucide-react'
+import { CheckCircle, User, ShieldCheck } from 'lucide-react'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { Badge } from '../../components/ui/Badge'
 import { getAllShifts } from '../../services/api'

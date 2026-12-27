@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import { 
@@ -8,13 +8,9 @@ import {
   CreditCard, 
   CheckCircle, 
   Printer, 
-  ArrowRight,
-  Sparkles,
-  Receipt,
   Building,
   Copy,
-  Check,
-  ExternalLink
+  Check
 } from 'lucide-react'
 import { Modal } from '../../components/ui/Modal'
 import { Button } from '../../components/ui/Button'
@@ -24,7 +20,7 @@ import { useAuth } from '../../hooks/useAuth'
 import { useShiftStore } from '../../store/shiftStore'
 import { useCartStore } from '../../store/cartStore'
 import { sound } from '../../utils/sound'
-import { formatRupiah, formatRibuan } from '../../utils/format'
+import { formatRupiah } from '../../utils/format'
 
 export const CheckoutModal = ({ isOpen, onClose, onSuccess }) => {
   const { currentUser, tenant } = useAuth()
@@ -311,9 +307,7 @@ export const CheckoutModal = ({ isOpen, onClose, onSuccess }) => {
             </div>
           </div>
 
-          {/* ============================================================================== */}
-          {/* SUB-FORM A: PEMBAYARAN TUNAI (CASH)                                            */}
-          {/* ============================================================================== */}
+          {/* Pembayaran tunai */}
           {paymentMethod === 'cash' && (
             <>
               <Input
@@ -362,9 +356,7 @@ export const CheckoutModal = ({ isOpen, onClose, onSuccess }) => {
             </>
           )}
 
-          {/* ============================================================================== */}
-          {/* SUB-FORM B: PEMBAYARAN QRIS / E-WALLET DENGAN GAMBAR UPLOAD TOKO               */}
-          {/* ============================================================================== */}
+          {/* Pembayaran QRIS / E-Wallet */}
           {paymentMethod === 'qris' && (
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-800 text-center space-y-3">
               {savedPayment.qrisImage ? (
@@ -415,9 +407,7 @@ export const CheckoutModal = ({ isOpen, onClose, onSuccess }) => {
             </div>
           )}
 
-          {/* ============================================================================== */}
-          {/* SUB-FORM C: PEMBAYARAN TRANSFER BANK TOKO                                      */}
-          {/* ============================================================================== */}
+          {/* Pembayaran transfer bank */}
           {paymentMethod === 'transfer' && (
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-800 space-y-3.5">
               <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">

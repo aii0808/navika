@@ -2,24 +2,15 @@ import React, { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import { 
   Layers, 
-  MapPin, 
   Navigation, 
-  Compass, 
-  Truck, 
-  Search, 
   Copy, 
   Check, 
-  Plus, 
-  Minus,
-  Crosshair,
   Store,
-  Bike,
   Sliders,
   Save,
   LocateFixed,
   ExternalLink
 } from 'lucide-react'
-import { GlassCard } from '../ui/GlassCard'
 import { Button } from '../ui/Button'
 import { Badge } from '../ui/Badge'
 import { useAuth } from '../../hooks/useAuth'
@@ -529,9 +520,7 @@ export const NavikaMap = ({
         </div>
       </div>
 
-      {/* ============================================================================== */}
-      {/* PANEL INPUT ADMIN: KOORDINAT TOKO & COVERAGE RADIUS (ACUAN SUMATERA BARAT)    */}
-      {/* ============================================================================== */}
+      {/* Panel pengaturan koordinat toko & radius */}
       {showAdminPanel && (
         <div className="p-4 rounded-2xl bg-white dark:bg-[#18191c] border-2 border-brand-500/30 shadow-md space-y-3.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
@@ -751,22 +740,22 @@ export const NavikaMap = ({
         </div>
       </div>
 
-      {/* Legend & Petunjuk Penggunaan */}
+      {/* Legenda Peta */}
       <div className="p-3.5 rounded-2xl glass-panel border border-slate-200 dark:border-white/10 text-xs flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4 text-slate-600 dark:text-slate-300 font-medium">
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded bg-rose-800 inline-block" /> 🏪 Titik Toko ({tenant?.name || 'Toko'})
+            <span className="w-3 h-3 rounded bg-rose-800 inline-block" /> Toko ({tenant?.name || 'Toko'})
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-emerald-600 inline-block" /> 📍 Titik Pelanggan (Bisa Digeser)
+            <span className="w-3 h-3 rounded-full bg-emerald-600 inline-block" /> Tujuan Pelanggan
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded bg-amber-500 inline-block" /> 🛵 Kurir Armada Payakumbuh
+            <span className="w-3 h-3 rounded bg-amber-500 inline-block" /> Kurir
           </span>
         </div>
-        <p className="text-[11px] text-slate-500 dark:text-slate-400 italic">
-          *Acuan peta: Kawasan Batang Agam & Payakumbuh, Sumatera Barat. Klik atau geser pin hijau untuk hitung ongkir otomatis.
-        </p>
+        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+          Klik peta atau geser pin hijau untuk hitung ongkir.
+        </span>
       </div>
     </div>
   )

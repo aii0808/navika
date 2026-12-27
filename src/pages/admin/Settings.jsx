@@ -6,7 +6,6 @@ import {
   Store, 
   Palette, 
   Coffee, 
-  ShoppingBag, 
   Wrench, 
   Sun, 
   Moon, 
@@ -15,22 +14,17 @@ import {
   QrCode,
   Building,
   Upload,
-  Image as ImageIcon,
   Trash2,
   CreditCard,
   Phone,
   MapPin,
   FileText,
-  DollarSign,
   Database,
-  HardDrive,
   FileDown,
   FileUp,
   RefreshCw,
   Play,
-  Table,
   Terminal,
-  ShieldCheck,
   Shirt,
   Sparkles
 } from 'lucide-react'
@@ -385,9 +379,7 @@ export const Settings = () => {
 
       <form onSubmit={formik.handleSubmit} className="space-y-6">
         
-        {/* ============================================================================== */}
-        {/* BAGIAN 1: METODE PEMBAYARAN TOKO (QRIS & REKENING BANK PEMILIK)                */}
-        {/* ============================================================================== */}
+        {/* Metode Pembayaran Toko */}
         <GlassCard className="p-6 space-y-5 border-2 border-brand-500/30">
           <div className="border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center justify-between">
             <div>
@@ -548,9 +540,7 @@ export const Settings = () => {
           </div>
         </GlassCard>
 
-        {/* ============================================================================== */}
-        {/* BAGIAN 2: IDENTITAS TOKO & ALAMAT OPERASIONAL                                  */}
-        {/* ============================================================================== */}
+        {/* Identitas Toko & Alamat Operasional */}
         <GlassCard className="p-6 space-y-4">
           <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
             <h3 className="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
@@ -671,9 +661,7 @@ export const Settings = () => {
           />
         </GlassCard>
 
-        {/* ============================================================================== */}
-        {/* BAGIAN 3: KATEGORI BISNIS & MODUL OPERASIONAL                                  */}
-        {/* ============================================================================== */}
+        {/* Kategori Bisnis & Modul Operasional */}
         <GlassCard className="p-6 space-y-4">
           <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
             <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
@@ -716,9 +704,7 @@ export const Settings = () => {
           </div>
         </GlassCard>
 
-        {/* ============================================================================== */}
-        {/* BAGIAN 4: TEMA VISUAL MODERN & FORMAT MATA UANG RUPIAH (Rp)                    */}
-        {/* ============================================================================== */}
+        {/* Tema Visual & Format Rupiah */}
         <GlassCard className="p-6 space-y-4">
           <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
             <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
@@ -795,9 +781,7 @@ export const Settings = () => {
           </div>
         </GlassCard>
 
-        {/* ============================================================================== */}
-        {/* BAGIAN 5: DATABASE SQLITE & CADANGAN PORTABEL MULTI-PERANGKAT (PC / HP)        */}
-        {/* ============================================================================== */}
+        {/* Manajemen Database SQLite */}
         <GlassCard className="p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 gap-3">
             <div>

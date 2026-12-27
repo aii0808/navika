@@ -6,7 +6,6 @@ import {
   ShoppingBag, 
   Layers, 
   Navigation,
-  Database,
   Sun,
   Moon,
   Palette,
@@ -51,9 +50,7 @@ export const LandingSplash = ({ onGetStarted, onLogin, onExploreCatalog }) => {
         />
       </div>
 
-      {/* ============================================================================== */}
-      {/* SPLASH LOADING: UNSUR MAP, JALAN, MOBIL BERJALAN, MOTOR, DAN KOIN NIAGA       */}
-      {/* ============================================================================== */}
+      {/* Splash animasi pembuka */}
       <AnimatePresence>
         {showSplash && (
           <motion.div

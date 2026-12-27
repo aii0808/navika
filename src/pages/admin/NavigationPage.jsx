@@ -1,23 +1,13 @@
 import React, { useState, useEffect } from 'react'
 import { 
-  Navigation as NavigationIcon, 
   Truck, 
   MapPin, 
-  Bike, 
-  Package, 
-  Send, 
-  Phone, 
-  CheckCircle,
-  Clock,
   Printer,
   Plus,
   MessageCircle,
-  ExternalLink,
   Search,
   Filter,
-  Check,
   RotateCcw,
-  AlertCircle,
   Trash2
 } from 'lucide-react'
 import { GlassCard } from '../../components/ui/GlassCard'
@@ -29,75 +19,17 @@ import { NavikaMap, PAYAKUMBUH_AREAS } from '../../components/navigation/NavikaM
 import { useAuth } from '../../hooks/useAuth'
 import { useToast } from '../../hooks/useToast'
 import { sound } from '../../utils/sound'
-import { formatRupiah } from '../../utils/format'
 import { getDeliveryOrders, saveDeliveryOrder, updateDeliveryOrderStatus, clearDeliveryOrders } from '../../services/api'
-
-const INITIAL_DELIVERY_ORDERS = [
-  {
-    id: 'DLV-101',
-    recipient: 'Ibu Rahmawati (Kafe Batang Agam)',
-    phone: '081267894321',
-    address: 'Jl. Soekarno-Hatta No. 42, Dekat RTH Batang Agam, Payakumbuh',
-    category: 'fnb',
-    items: '2x Matcha Latte Artisan, 1x Croissant Butter Paris',
-    courier: 'Randi Pratama (Armada Motor Batang Agam)',
-    status: 'On The Way',
-    distance: '1.8 KM',
-    coords: { lat: -0.2285, lng: 100.6345 }
-  },
-  {
-    id: 'DLV-102',
-    recipient: 'Butik Busana Minang Indah',
-    phone: '081374561234',
-    address: 'Kawasan Pasar Ibuh / Jembatan Ratapan Ibu, Payakumbuh Kota',
-    category: 'retail',
-    items: '3x Kemeja Linen Casual, 2x Celana Chino Pria',
-    courier: 'Hendra Wijaya (Armada Van Payakumbuh)',
-    status: 'Siap Kirim',
-    distance: '2.5 KM',
-    coords: { lat: -0.2235, lng: 100.6330 }
-  },
-  {
-    id: 'DLV-103',
-    recipient: 'Bengkel Mandiri Jaya',
-    phone: '085266778899',
-    address: 'Jl. Tan Malaka, Balai Batimah, Payakumbuh Utara',
-    category: 'jasa',
-    items: '1x Layanan Servis Mesin Kopi On-Site',
-    courier: 'Rian Saputra (Teknisi Lapangan Payakumbuh)',
-    status: 'Siap Kirim',
-    distance: '3.6 KM',
-    coords: { lat: -0.2080, lng: 100.6350 }
-  },
-  {
-    id: 'DLV-104',
-    recipient: 'Bapak H. Syamsul Bahri',
-    phone: '081299887766',
-    address: 'Jl. Sudirman No. 18, Dekat Tugu Adipura, Payakumbuh',
-    category: 'fnb',
-    items: '5x Nasi Kotak Rendang Spesial, 5x Es Teh Manis',
-    courier: 'Fajar Maulana (Armada Motor Express)',
-    status: 'Selesai',
-    distance: '1.2 KM',
-    coords: { lat: -0.2248, lng: 100.6318 }
-  }
-]
 
 export const NavigationPage = ({ onPrintSuratJalan }) => {
   const { tenant } = useAuth()
   const { toast } = useToast()
 
-  // Ambil data antrian tersimpan (tanpa dummy statis)
+  // Muat antrian pengiriman awal dari localStorage sebelum sinkronisasi SQLite
   const [orders, setOrders] = useState(() => {
     try {
       const saved = localStorage.getItem('navika_delivery_orders')
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        // Bersihkan data dummy contoh awal (DLV-101 .. DLV-104) agar data riil
-        const clean = parsed.filter(o => !['DLV-101', 'DLV-102', 'DLV-103', 'DLV-104'].includes(o.id))
-        return clean
-      }
-      return []
+      return saved ? JSON.parse(saved) : []
     } catch (e) {
       return []
     }
@@ -106,12 +38,8 @@ export const NavigationPage = ({ onPrintSuratJalan }) => {
   const [selectedOrderId, setSelectedOrderId] = useState(() => {
     try {
       const saved = localStorage.getItem('navika_delivery_orders')
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        const clean = parsed.filter(o => !['DLV-101', 'DLV-102', 'DLV-103', 'DLV-104'].includes(o.id))
-        return clean[0]?.id || null
-      }
-      return null
+      const parsed = saved ? JSON.parse(saved) : []
+      return parsed[0]?.id || null
     } catch (e) {
       return null
     }
@@ -141,14 +69,6 @@ export const NavigationPage = ({ onPrintSuratJalan }) => {
     }
     fetchOrders()
   }, [])
-
-  // Simpan perubahan orders ke SQLite dan localStorage
-  const saveOrders = (updated) => {
-    setOrders(updated)
-    try {
-      localStorage.setItem('navika_delivery_orders', JSON.stringify(updated))
-    } catch (e) {}
-  }
 
   const selectedOrder = orders.find(o => o.id === selectedOrderId) || orders[0]
 

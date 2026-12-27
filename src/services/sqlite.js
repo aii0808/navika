@@ -67,7 +67,7 @@ export const getSqliteDB = async () => {
       sqlModule = await initSqlJs({
         locateFile: (file) => {
           if (file.endsWith('.wasm')) return sqlWasmUrl
-          return `/${file}`
+          return `./${file}`
         }
       })
     }
@@ -938,7 +938,7 @@ export const importSQLiteBinaryFile = async (file) => {
     sqlModule = await initSqlJs({
       locateFile: (f) => {
         if (f.endsWith('.wasm')) return sqlWasmUrl
-        return `/${f}`
+        return `./${f}`
       }
     })
   }

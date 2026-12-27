@@ -2,12 +2,10 @@ import React, { useState } from 'react'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import { 
-  Calculator, 
   CheckCircle2, 
   AlertTriangle, 
   Clock, 
-  LogOut,
-  ArrowRight
+  LogOut
 } from 'lucide-react'
 import { Modal } from '../../components/ui/Modal'
 import { Button } from '../../components/ui/Button'
@@ -29,7 +27,7 @@ export const ClosingShiftModal = ({ isOpen, onClose, onShiftClosed }) => {
   const { logout } = useAuth()
   const [closedSummary, setClosedSummary] = useState(null)
 
-  // Hitung Expected Cash: Modal Awal + Total Penjualan - Pengeluaran (Fase 5 Blueprint)
+  // Hitung ekspektasi kas laci: modal awal + penjualan - pengeluaran
   const startCash = Number(activeShift?.start_cash || 0)
   const totalSales = Number(activeShift?.total_sales || 0)
   const totalExpenses = Number(activeShift?.total_expenses || 0)

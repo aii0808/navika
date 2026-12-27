@@ -17,7 +17,7 @@ import { DocumentPrinterModal } from './components/documents/DocumentPrinterModa
 import { useAuth } from './hooks/useAuth'
 
 export default function App() {
-  const { isAuthenticated, currentUser, isOwner } = useAuth()
+  const { isAuthenticated, isOwner } = useAuth()
   
   // Public screen state: 'landing' | 'login' | 'register'
   const [publicView, setPublicView] = useState('landing')
@@ -88,9 +88,7 @@ export default function App() {
     })
   }
 
-  // ==============================================================================
-  // TAMPILAN PUBLIK: LANDING PAGE & AUTH (LOGIN / REGISTER)
-  // ==============================================================================
+  // Tampilan publik: landing page, katalog, dan autentikasi
   if (!isAuthenticated) {
     if (publicView === 'catalog') {
       return (
@@ -120,9 +118,7 @@ export default function App() {
     )
   }
 
-  // ==============================================================================
-  // TAMPILAN DALAM APLIKASI (AUTHENTICATED OWNER & KASIR)
-  // ==============================================================================
+  // Tampilan utama setelah login (owner & kasir)
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
       {/* Top Navbar */}

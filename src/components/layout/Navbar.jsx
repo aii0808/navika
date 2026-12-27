@@ -1,12 +1,10 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
-  User, 
   Sun, 
   Moon, 
   LogOut, 
   Palette, 
-  Menu,
   Store
 } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'

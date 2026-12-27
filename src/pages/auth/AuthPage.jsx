@@ -32,9 +32,7 @@ import {
   authenticateUserSQLite 
 } from '../../services/sqlite'
 
-// ==============================================================================
-// 1. SKEMA VALIDASI YUP (Formik + Yup)
-// ==============================================================================
+// Skema validasi formulir login & registrasi
 const LoginSchema = Yup.object().shape({
   email: Yup.string()
     .email('Format email tidak valid')
@@ -67,9 +65,7 @@ export const AuthPage = ({ initialMode = 'login', onBackToHome, onLoginSuccess }
   const [authSuccess, setAuthSuccess] = useState('')
   const { login } = useAuth()
 
-  // ==============================================================================
-  // 2. FORMIK: AUTENTIKASI LOGIN VIA SQLITE
-  // ==============================================================================
+  // Form autentikasi login via SQLite
   const loginFormik = useFormik({
     initialValues: {
       email: '',
@@ -172,7 +168,18 @@ export const AuthPage = ({ initialMode = 'login', onBackToHome, onLoginSuccess }
             metadata: { category: p.category, sku: p.sku, unit: p.unit, icon: p.icon }
           }))))
         } else {
-          tenant = JSON.parse(localStorage.getItem('navika_tenant') || '{}')
+          const savedTenant = JSON.parse(localStorage.getItem('navika_tenant') || 'null')
+          tenant = savedTenant?.id ? savedTenant : {
+            id: BUSINESS_PRESETS.fnb.id,
+            name: BUSINESS_PRESETS.fnb.name,
+            business_category: 'fnb',
+            theme_color: BUSINESS_PRESETS.fnb.theme,
+            metadata: {
+              address: BUSINESS_PRESETS.fnb.address,
+              phone: BUSINESS_PRESETS.fnb.phone,
+              tagline: BUSINESS_PRESETS.fnb.tagline
+            }
+          }
         }
 
         if (authUser) {
@@ -194,9 +201,7 @@ export const AuthPage = ({ initialMode = 'login', onBackToHome, onLoginSuccess }
     },
   })
 
-  // ==============================================================================
-  // 3. FORMIK: PENDAFTARAN USAHA KE SQLITE
-  // ==============================================================================
+  // Form pendaftaran usaha baru ke SQLite
   const registerFormik = useFormik({
     initialValues: {
       store_name: '',
@@ -344,9 +349,7 @@ export const AuthPage = ({ initialMode = 'login', onBackToHome, onLoginSuccess }
             </button>
           </div>
 
-          {/* ============================================================================== */}
-          {/* TAB 1: FORM LOGIN                                                              */}
-          {/* ============================================================================== */}
+          {/* Form Login */}
           {mode === 'login' ? (
             <form onSubmit={loginFormik.handleSubmit} className="space-y-4">
               <Input
@@ -400,9 +403,7 @@ export const AuthPage = ({ initialMode = 'login', onBackToHome, onLoginSuccess }
               </div>
             </form>
           ) : (
-            /* ============================================================================== */
-            /* TAB 2: FORM REGISTER REAL                                                      */
-            /* ============================================================================== */
+            /* Form Daftar Usaha Baru */
             <form onSubmit={registerFormik.handleSubmit} className="space-y-4">
               <Input
                 label="Nama Usaha / Toko"

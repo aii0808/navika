@@ -11,8 +11,7 @@ import {
   LogOut,
   X,
   Navigation,
-  FileSpreadsheet,
-  UserCheck
+  FileSpreadsheet
 } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { sound } from '../../utils/sound'
