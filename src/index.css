@@ -4,7 +4,6 @@
 @tailwind utilities;
 
 :root {
-  /* Default: Royal Burgundy Modern Palette (Bukan Biru / Neon) */
   --brand-primary: #881337;
   --brand-accent: #9f1239;
   --brand-50: #fff1f2;
@@ -18,13 +17,27 @@
   --brand-800: #881337;
   --brand-900: #4c0519;
 
-  /* Card Outlines: Tebal, Solid, Terinspirasi Google Material 3 */
   --card-border: #d0d7de;
-  --card-border-thick: 2px solid #d0d7de;
   --card-bg: #ffffff;
 }
 
-/* Burgundy Luxury Theme */
+/* Royal Sapphire Blue (Biru Mewah) */
+[data-theme="sapphire"] {
+  --brand-primary: #1d4ed8;
+  --brand-accent: #1e3a8a;
+  --brand-50: #eff6ff;
+  --brand-100: #dbeafe;
+  --brand-200: #bfdbfe;
+  --brand-300: #93c5fd;
+  --brand-400: #60a5fa;
+  --brand-500: #2563eb;
+  --brand-600: #1d4ed8;
+  --brand-700: #1e40af;
+  --brand-800: #1e3a8a;
+  --brand-900: #172554;
+}
+
+/* Royal Burgundy */
 [data-theme="burgundy"] {
   --brand-primary: #881337;
   --brand-accent: #9f1239;
@@ -40,9 +53,9 @@
   --brand-900: #4c0519;
 }
 
-/* Google Green / Emerald Theme */
+/* Artisan Emerald */
 [data-theme="emerald"] {
-  --brand-primary: #188038; /* Google Green RGB */
+  --brand-primary: #188038;
   --brand-accent: #137333;
   --brand-50: #e6f4ea;
   --brand-100: #ceead6;
@@ -56,9 +69,9 @@
   --brand-900: #0b5124;
 }
 
-/* Google Amber / Prestige Gold Theme */
+/* Prestige Amber Gold */
 [data-theme="gold"] {
-  --brand-primary: #b45309; /* Rich Amber Gold */
+  --brand-primary: #b45309;
   --brand-accent: #d97706;
   --brand-50: #fef7e0;
   --brand-100: #feefc3;
@@ -72,7 +85,7 @@
   --brand-900: #78350f;
 }
 
-/* Google Slate Minimalist */
+/* Obsidian Slate */
 [data-theme="titanium"] {
   --brand-primary: #3c4043;
   --brand-accent: #202124;
@@ -88,71 +101,170 @@
   --brand-900: #0d0d0d;
 }
 
-/* ============================================================================== */
-/* GOOGLE MATERIAL & THICK CRISP CARD OUTLINES (Bukan Neon / Fuzzy)                */
-/* ============================================================================== */
+/* 4D Emboss Surface & Tactile Layered Depth */
+.emboss-4d,
 .glass-panel {
-  background: #ffffff;
-  border: 2px solid #d0d7de;
-  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.08), 0 2px 6px 2px rgba(60, 64, 67, 0.04);
+  background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid #cbd5e1;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.06),
+    0 2px 4px rgba(15, 23, 42, 0.06),
+    0 8px 20px -4px rgba(15, 23, 42, 0.1),
+    0 14px 28px -10px rgba(15, 23, 42, 0.07);
+  transition: border-color 0.22s ease, box-shadow 0.25s ease;
 }
 
+.dark .emboss-4d,
+html.dark .emboss-4d,
 .dark .glass-panel,
 html.dark .glass-panel {
-  background: #18191c;
-  border: 2px solid #2e3238;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 2px 6px 2px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(165deg, #1d2026 0%, #14161b 100%);
+  border: 1.5px solid #2c313c;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -2.5px 0 rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 10px 24px -4px rgba(0, 0, 0, 0.55),
+    0 18px 36px -12px rgba(0, 0, 0, 0.45);
+}
+
+.emboss-4d:hover,
+.glass-panel:hover {
+  border-color: color-mix(in srgb, var(--brand-primary) 55%, #64748b);
 }
 
 .glass-modal {
-  background: #ffffff;
-  border: 2px solid #cbd5e1;
-  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.2);
+  background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid #cbd5e1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 20px 50px -12px rgba(15, 23, 42, 0.28);
 }
 
 .dark .glass-modal,
 html.dark .glass-modal {
-  background: #18191c;
-  border: 2px solid #383c44;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(165deg, #1d2026 0%, #14161b 100%);
+  border: 1.5px solid #353b47;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 60px -12px rgba(0, 0, 0, 0.75);
 }
 
-/* Edge & Emboss Card dengan Border Tebal Keren */
+/* Edge Card & Cursor Hover tanpa mengubah bentuk card */
 .edge-card {
-  border: 2px solid #d0d7de;
-  box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.1), 0 4px 8px 3px rgba(60, 64, 67, 0.04);
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1.5px solid #cbd5e1;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.06),
+    0 4px 12px -2px rgba(15, 23, 42, 0.08),
+    0 10px 20px -8px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.22s ease;
 }
 
 .dark .edge-card,
 html.dark .edge-card {
-  border: 2px solid #2e3238;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 4px 8px 3px rgba(0, 0, 0, 0.2);
+  border: 1.5px solid #2c313c;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2.5px 0 rgba(0, 0, 0, 0.5),
+    0 4px 14px -2px rgba(0, 0, 0, 0.45),
+    0 12px 24px -8px rgba(0, 0, 0, 0.4);
 }
 
 .edge-card:hover {
-  border-color: var(--brand-primary);
+  border-color: var(--brand-500);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    0 0 0 1px color-mix(in srgb, var(--brand-500) 40%, transparent),
+    0 10px 24px -6px color-mix(in srgb, var(--brand-primary) 28%, rgba(0, 0, 0, 0.25));
 }
 
-/* Button Fisik */
+/* Cursor Hover Interactive (tanpa scale/translate agar bentuk card tetap solid) */
+.card-hover-interactive {
+  transition: border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+.card-hover-interactive:hover {
+  border-color: var(--brand-500);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    0 0 0 1px color-mix(in srgb, var(--brand-500) 35%, transparent),
+    0 12px 28px -8px color-mix(in srgb, var(--brand-primary) 30%, rgba(0, 0, 0, 0.3));
+}
+
+/* Button Fisik Emboss */
 .emboss-btn {
   border: 1.5px solid rgba(0, 0, 0, 0.12);
-  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.2);
-  transition: all 0.12s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 2px 4px rgba(15, 23, 42, 0.18);
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 .emboss-btn:active {
-  transform: translateY(1px);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
 }
 
-/* Print Media Formatting (Thermal Pass 1-Page 58mm & 80mm) */
+/* Camera Flash Blink Animation untuk Burger Menu */
+@keyframes cameraShutterBlink {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  38% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  58% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes cameraFlashSurface {
+  0% {
+    filter: brightness(1);
+  }
+  20% {
+    filter: brightness(2.1);
+  }
+  45% {
+    filter: brightness(1.1);
+  }
+  65% {
+    filter: brightness(1.65);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.animate-camera-flash-ring {
+  animation: cameraShutterBlink 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-camera-flash-btn {
+  animation: cameraFlashSurface 0.45s ease-out;
+}
+
+/* Print Media Formatting (Thermal 58mm & 80mm / Full Page) */
 @media print {
   @page {
     size: auto;
     margin: 0mm;
   }
-  
+
   html, body {
     margin: 0 !important;
     padding: 0 !important;
@@ -219,29 +331,6 @@ html.dark .edge-card {
   background: rgba(148, 163, 184, 0.6);
 }
 
-/* Google RGB Animated Border & Aura */
-@keyframes spinRgb {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin-rgb {
-  animation: spinRgb 3s linear infinite;
-}
-
-.google-rgb-gradient {
-  background: conic-gradient(from 0deg, #ea4335, #fbbc05, #34a853, #4285f4, #ea4335);
-}
-
-/* Smooth Navigation Cursor Glow */
-.nav-item-active-glow {
-  box-shadow: 0 0 15px -3px rgba(180, 83, 9, 0.25);
-}
-
 /* Shimmer Skeleton Animation */
 @keyframes shimmer {
   100% {
@@ -280,13 +369,4 @@ html.dark .edge-card {
     rgba(255, 255, 255, 0.08) 60%,
     rgba(255, 255, 255, 0)
   );
-}
-
-/* Card Hover Microinteraction */
-.card-hover-interactive {
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
-}
-
-.card-hover-interactive:hover {
-  transform: translateY(-4px) scale(1.01);
 }

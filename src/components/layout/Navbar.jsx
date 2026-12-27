@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { 
   Sun, 
   Moon, 
@@ -14,49 +13,55 @@ import { Modal } from '../ui/Modal'
 import { NavikaLogo } from '../ui/NavikaLogo'
 import { sound } from '../../utils/sound'
 
-export const Navbar = ({ onToggleSidebar, activePage, onNavigate, isSidebarCollapsed, isSidebarOpen }) => {
-  const { currentUser, tenant, logout } = useAuth()
+export const Navbar = ({
+  onToggleSidebar,
+  activePage,
+  onNavigate,
+  isSidebarCollapsed,
+  isSidebarOpen,
+  onRequestLogout
+}) => {
+  const { currentUser, tenant } = useAuth()
   const { themeColor, isDarkMode, toggleDarkMode, setThemeColor, themeOptions } = useTheme()
   const [isThemeModalOpen, setIsThemeModalOpen] = useState(false)
-  const [isRgbActive, setIsRgbActive] = useState(false)
+  const [flashCount, setFlashCount] = useState(0)
 
+  // Efek flash kamera singkat saat tombol burger diklik
   const handleBurgerClick = () => {
     sound.playNavClick()
-    setIsRgbActive(true)
-    setTimeout(() => setIsRgbActive(false), 1400)
+    setFlashCount((prev) => prev + 1)
     if (onToggleSidebar) onToggleSidebar()
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white dark:bg-[#18191c] border-b-2 border-slate-300 dark:border-slate-800 px-4 sm:px-6 py-3 text-slate-900 dark:text-slate-100 transition-colors shadow-sm">
-      <div className="flex items-center justify-between max-w-7xl mx-auto">
-        {/* Brand & Animated RGB Burger Menu */}
+    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#14161b]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 py-3 text-slate-900 dark:text-slate-100 transition-colors shadow-sm">
+      <div className="flex items-center justify-between w-full">
+        {/* Brand & Camera-Flash Burger Menu */}
         <div className="flex items-center gap-3">
           {onToggleSidebar && (
             <button
               type="button"
               onClick={handleBurgerClick}
-              className="relative p-1 rounded-2xl flex items-center justify-center transition-all focus:outline-none"
-              title={isSidebarCollapsed ? 'Perluas Sidebar' : 'Kecilkan / Minimize Sidebar'}
+              className="relative p-1 rounded-xl flex items-center justify-center focus:outline-none group"
+              title={isSidebarCollapsed ? 'Perluas Sidebar' : 'Kecilkan Sidebar'}
             >
-              {/* Compact Google RGB Border Sweep (Hanya aktif bergerak melingkari saat burger diklik) */}
-              <AnimatePresence>
-                {isRgbActive && (
-                  <motion.div 
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute -inset-[1.5px] rounded-[13px] google-rgb-gradient animate-spin-rgb pointer-events-none"
-                  />
-                )}
-              </AnimatePresence>
+              {/* Efek kilatan flash kamera saat diklik */}
+              {flashCount > 0 && (
+                <span
+                  key={`ring-${flashCount}`}
+                  className="pointer-events-none absolute -inset-1.5 rounded-2xl border-2 border-white/90 dark:border-brand-300 shadow-[0_0_22px_6px_rgba(255,255,255,0.85)] animate-camera-flash-ring"
+                />
+              )}
 
-              {/* Inner Button Surface */}
-              <div className="relative z-10 w-9 h-9 rounded-xl bg-white dark:bg-[#18191c] flex items-center justify-center border border-slate-200 dark:border-slate-800 shadow-sm text-slate-800 dark:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5 transition-all">
+              <div
+                key={`btn-${flashCount}`}
+                className={`relative z-10 w-9 h-9 rounded-xl bg-white dark:bg-[#1b1e25] flex items-center justify-center border border-slate-300 dark:border-slate-700 shadow-sm text-slate-800 dark:text-slate-100 group-hover:border-brand-500 transition-colors overflow-hidden ${
+                  flashCount > 0 ? 'animate-camera-flash-btn' : ''
+                }`}
+              >
                 <div className="w-4 h-3.5 flex flex-col justify-between items-center">
                   <span className={`h-0.5 w-full bg-current rounded-full transition-all duration-300 ${isSidebarOpen ? 'rotate-45 translate-y-1.5' : ''}`} />
-                  <span className={`h-0.5 w-3/4 bg-current rounded-full transition-all duration-200 ${isSidebarOpen ? 'opacity-0' : 'hover:w-full'}`} />
+                  <span className={`h-0.5 w-3/4 bg-current rounded-full transition-all duration-200 ${isSidebarOpen ? 'opacity-0' : 'group-hover:w-full'}`} />
                   <span className={`h-0.5 w-full bg-current rounded-full transition-all duration-300 ${isSidebarOpen ? '-rotate-45 -translate-y-1.5' : ''}`} />
                 </div>
               </div>
@@ -130,7 +135,7 @@ export const Navbar = ({ onToggleSidebar, activePage, onNavigate, isSidebarColla
                 {currentUser.role}
               </Badge>
               <button
-                onClick={logout}
+                onClick={() => onRequestLogout && onRequestLogout()}
                 className="p-2 rounded-xl text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
                 title="Keluar / Logout"
               >

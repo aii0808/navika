@@ -16,8 +16,8 @@ import {
 import { useAuth } from '../../hooks/useAuth'
 import { sound } from '../../utils/sound'
 
-export const Sidebar = ({ isOpen, onClose, activePage, onNavigate, isCollapsed = false }) => {
-  const { currentUser, isOwner, logout, tenant } = useAuth()
+export const Sidebar = ({ isOpen, onClose, activePage, onNavigate, isCollapsed = false, onRequestLogout }) => {
+  const { currentUser, isOwner, tenant } = useAuth()
 
   const navItems = isOwner ? [
     { id: 'admin-dashboard', label: 'Dashboard Ringkasan', icon: LayoutDashboard },
@@ -145,7 +145,10 @@ export const Sidebar = ({ isOpen, onClose, activePage, onNavigate, isCollapsed =
         </div>
 
         <button
-          onClick={logout}
+          onClick={() => {
+            if (onClose) onClose()
+            if (onRequestLogout) onRequestLogout()
+          }}
           title="Keluar Akun"
           className={`w-full flex items-center ${collapsed ? 'justify-center p-2' : 'justify-center gap-2 px-3 py-1.5'} rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors`}
         >
@@ -165,7 +168,7 @@ export const Sidebar = ({ isOpen, onClose, activePage, onNavigate, isCollapsed =
   return (
     <>
       {/* Desktop Sticky Sidebar */}
-      <div className="hidden lg:block h-screen sticky top-0 z-30 transition-all duration-300">
+      <div className="hidden lg:block h-[calc(100vh-61px)] sticky top-[61px] z-30 transition-all duration-300 flex-shrink-0">
         {renderContent(isCollapsed)}
       </div>
 

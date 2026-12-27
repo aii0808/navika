@@ -67,11 +67,11 @@ export const Dashboard = ({ onNavigate }) => {
   return (
     <div className="space-y-6">
       {/* Welcome Banner */}
-      <div className="p-6 rounded-3xl bg-white dark:bg-[#18191c] border-2 border-slate-300 dark:border-slate-800 shadow-google-sm relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-6 rounded-3xl emboss-4d relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1 relative z-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/15 text-brand-700 dark:text-brand-300 text-xs font-bold mb-1 border border-brand-500/25">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Pusat Kendali Micro-ERP & POS</span>
+            <span>Navigasi • Niaga • Karya</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             {getIndonesianGreeting()}, {currentUser?.full_name || tenant?.name || 'Partner Niaga'}!

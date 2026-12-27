@@ -892,8 +892,8 @@ export const exportSQLiteDump = async () => {
 
   const tables = ['toko', 'pengguna', 'produk', 'transaksi', 'rincian_transaksi', 'laci_kasir', 'pengiriman']
   let dump = `-- =====================================================================\n`
-  dump += `-- NAVIKA MICRO-ERP & POS DATABASE DUMP (SQLITE STANDAR)\n`
-  dump += `-- Pengembang & Hak Cipta: Ari Suandi Putra (2026)\n`
+  dump += `-- NAVIKA DATABASE DUMP (Navigasi • Niaga • Karya)\n`
+  dump += `-- Pengembang: Ari Suandi Putra (2026)\n`
   dump += `-- Waktu Ekspor: ${new Date().toLocaleString('id-ID')}\n`
   dump += `-- Standar Open Source: Kompatibel dengan DB Browser for SQLite\n`
   dump += `-- =====================================================================\n\n`

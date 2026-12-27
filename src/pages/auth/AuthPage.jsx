@@ -517,7 +517,7 @@ export const AuthPage = ({ initialMode = 'login', onBackToHome, onLoginSuccess }
           {/* Copyright Notice */}
           <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10 text-center">
             <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-              © {new Date().getFullYear()} NAVIKA • Hak Cipta dilindungi. Karya: <span className="font-bold text-slate-800 dark:text-slate-200">Ari Suandi Putra</span>
+              © {new Date().getFullYear()} NAVIKA — Navigasi • Niaga • Karya
             </p>
           </div>
         </GlassCard>

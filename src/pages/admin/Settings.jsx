@@ -32,6 +32,7 @@ import { GlassCard } from '../../components/ui/GlassCard'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { Badge } from '../../components/ui/Badge'
+import { StorePinpointMap } from '../../components/navigation/StorePinpointMap'
 import { useAuth } from '../../hooks/useAuth'
 import { useTheme } from '../../hooks/useTheme'
 import { useToast } from '../../hooks/useToast'
@@ -81,8 +82,21 @@ export const Settings = () => {
     }
   })()
 
+  const savedLocation = (() => {
+    try {
+      const raw = localStorage.getItem('navika_store_location')
+      return raw ? JSON.parse(raw) : null
+    } catch (e) {
+      return null
+    }
+  })()
+
   const [qrisImage, setQrisImage] = useState(savedPayment.qrisImage || tenant?.metadata?.payment?.qrisImage || '')
   const [storeLogo, setStoreLogo] = useState(tenant?.metadata?.logo_url || '')
+  const [storeCoords, setStoreCoords] = useState({
+    lat: Number(tenant?.metadata?.lat || tenant?.lat || savedLocation?.coords?.lat) || -0.2285,
+    lng: Number(tenant?.metadata?.lng || tenant?.lng || savedLocation?.coords?.lng) || 100.6345
+  })
   const [saveSuccess, setSaveSuccess] = useState('')
   const [saveError, setSaveError] = useState('')
 
@@ -230,6 +244,8 @@ export const Settings = () => {
           theme_color: themeColor,
           is_dark_mode: isDarkMode,
           currency: 'IDR',
+          lat: Number(storeCoords.lat) || -0.2285,
+          lng: Number(storeCoords.lng) || 100.6345,
           metadata: {
             ...(tenant?.metadata || {}),
             tagline: values.tagline,
@@ -238,13 +254,23 @@ export const Settings = () => {
             receipt_footer: values.receipt_footer,
             promo_banner: values.promo_banner,
             logo_url: storeLogo,
+            lat: Number(storeCoords.lat) || -0.2285,
+            lng: Number(storeCoords.lng) || 100.6345,
             payment: paymentData
           },
           updated_at: new Date().toISOString()
         }
 
-        // 1. Simpan Lokal & Database SQLite WebAssembly
+        // Simpan lokal, koordinat pinpoint & database SQLite
         localStorage.setItem('navika_payment_settings', JSON.stringify(paymentData))
+        localStorage.setItem(
+          'navika_store_location',
+          JSON.stringify({
+            coords: { lat: updated.lat, lng: updated.lng },
+            coverageRadius: savedLocation?.coverageRadius || 5,
+            updatedAt: new Date().toISOString()
+          })
+        )
         await updateTenantData(updated)
         await saveStoreToSQLite(updated)
         updateTenant(updated)
@@ -340,7 +366,7 @@ export const Settings = () => {
   ]
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 w-full max-w-6xl">
       {/* Header */}
       <div className="p-5 rounded-3xl bg-white dark:bg-[#18191c] border-2 border-slate-300 dark:border-slate-800 shadow-google-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -659,6 +685,45 @@ export const Settings = () => {
             value={formik.values.receipt_footer}
             onChange={formik.handleChange}
           />
+
+          {/* Pinpoint Lokasi Toko di Peta Leaflet */}
+          <div className="pt-2 space-y-2.5 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+                <span>Pinpoint Titik Lokasi Toko (Tampil di Katalog Online)</span>
+              </label>
+              <span className="text-[11px] text-slate-400">Klik peta atau geser pin untuk menentukan koordinat</span>
+            </div>
+
+            <StorePinpointMap
+              lat={storeCoords.lat}
+              lng={storeCoords.lng}
+              storeName={formik.values.name || 'Lokasi Toko'}
+              height="260px"
+              interactive={true}
+              onChange={({ lat, lng }) => setStoreCoords({ lat, lng })}
+            />
+
+            <div className="grid grid-cols-2 gap-3">
+              <Input
+                label="Latitude Toko"
+                name="store_lat"
+                type="number"
+                step="any"
+                value={storeCoords.lat}
+                onChange={(e) => setStoreCoords((prev) => ({ ...prev, lat: e.target.value }))}
+              />
+              <Input
+                label="Longitude Toko"
+                name="store_lng"
+                type="number"
+                step="any"
+                value={storeCoords.lng}
+                onChange={(e) => setStoreCoords((prev) => ({ ...prev, lng: e.target.value }))}
+              />
+            </div>
+          </div>
         </GlassCard>
 
         {/* Kategori Bisnis & Modul Operasional */}
@@ -718,9 +783,9 @@ export const Settings = () => {
           {/* Color Palette Selector */}
           <div>
             <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 block mb-2.5">
-              Palet Warna Aksen Toko (Tanpa Biru):
+              Palet Warna Aksen Toko:
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {themeOptions.map((opt) => (
                 <button
                   key={opt.id}

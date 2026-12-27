@@ -14,10 +14,14 @@ import { Navbar } from './components/layout/Navbar'
 import { Sidebar } from './components/layout/Sidebar'
 import { PageWrapper } from './components/layout/PageWrapper'
 import { DocumentPrinterModal } from './components/documents/DocumentPrinterModal'
+import { LogoutConfirmModal } from './components/ui/LogoutConfirmModal'
 import { useAuth } from './hooks/useAuth'
+import { useToast } from './hooks/useToast'
 
 export default function App() {
-  const { isAuthenticated, isOwner } = useAuth()
+  const { isAuthenticated, currentUser, isOwner, logout } = useAuth()
+  const { toast } = useToast()
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false)
   
   // Public screen state: 'landing' | 'login' | 'register'
   const [publicView, setPublicView] = useState('landing')
@@ -88,6 +92,12 @@ export default function App() {
     })
   }
 
+  const handleConfirmLogout = () => {
+    setIsLogoutModalOpen(false)
+    toast.info('Anda telah keluar dari sesi NAVIKA.', 'Sesi Berakhir')
+    logout()
+  }
+
   // Tampilan publik: landing page, katalog, dan autentikasi
   if (!isAuthenticated) {
     if (publicView === 'catalog') {
@@ -120,28 +130,31 @@ export default function App() {
 
   // Tampilan utama setelah login (owner & kasir)
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
-      {/* Top Navbar */}
-      <Navbar
-        onToggleSidebar={handleToggleSidebar}
-        activePage={activePage}
-        onNavigate={(pageId) => setActivePage(pageId)}
-        isSidebarCollapsed={isSidebarCollapsed}
-        isSidebarOpen={isSidebarOpen}
-      />
-
-      <div className="flex flex-1">
-        {/* Modern Collapsible Sidebar */}
-        <Sidebar
-          isOpen={isSidebarOpen}
-          onClose={() => setIsSidebarOpen(false)}
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0d0f14] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+      <div className={`flex flex-col flex-1 transition-all duration-200 ${isLogoutModalOpen ? 'blur-sm brightness-75 pointer-events-none select-none' : ''}`}>
+        {/* Top Navbar */}
+        <Navbar
+          onToggleSidebar={handleToggleSidebar}
           activePage={activePage}
           onNavigate={(pageId) => setActivePage(pageId)}
-          isCollapsed={isSidebarCollapsed}
+          isSidebarCollapsed={isSidebarCollapsed}
+          isSidebarOpen={isSidebarOpen}
+          onRequestLogout={() => setIsLogoutModalOpen(true)}
         />
 
-        {/* Dynamic Page Content */}
-        <main className="flex-1 overflow-x-hidden">
+        <div className="flex flex-1 w-full">
+          {/* Modern Collapsible Sidebar */}
+          <Sidebar
+            isOpen={isSidebarOpen}
+            onClose={() => setIsSidebarOpen(false)}
+            activePage={activePage}
+            onNavigate={(pageId) => setActivePage(pageId)}
+            isCollapsed={isSidebarCollapsed}
+            onRequestLogout={() => setIsLogoutModalOpen(true)}
+          />
+
+          {/* Dynamic Page Content */}
+          <main className="flex-1 min-w-0 overflow-x-hidden">
           <PageWrapper>
             <AnimatePresence mode="wait">
               {activePage === 'admin-dashboard' && (
@@ -247,6 +260,7 @@ export default function App() {
             </AnimatePresence>
           </PageWrapper>
         </main>
+        </div>
       </div>
 
       {/* Global Document Printer Modal (Surat Jalan, Kwitansi, Struk) */}
@@ -255,6 +269,14 @@ export default function App() {
         onClose={() => setPrinterModal({ ...printerModal, isOpen: false })}
         documentType={printerModal.type}
         data={printerModal.data}
+      />
+
+      {/* Global Logout Confirmation Modal dengan Blur */}
+      <LogoutConfirmModal
+        isOpen={isLogoutModalOpen}
+        onCancel={() => setIsLogoutModalOpen(false)}
+        onConfirm={handleConfirmLogout}
+        user={currentUser}
       />
     </div>
   )

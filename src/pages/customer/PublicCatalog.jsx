@@ -5,7 +5,6 @@ import {
   MapPin, 
   Phone, 
   Search, 
-  Filter, 
   Plus, 
   Minus, 
   Trash2, 
@@ -21,13 +20,18 @@ import {
   Moon,
   Coffee,
   Shirt,
-  Wrench
+  Wrench,
+  Edit3,
+  Save,
+  X
 } from 'lucide-react'
 import { Badge } from '../../components/ui/Badge'
 import { NavikaLogo } from '../../components/ui/NavikaLogo'
 import { CategoryIcon } from '../../components/ui/CategoryIcon'
 import { SkeletonList } from '../../components/ui/Skeleton'
-import { getProducts } from '../../services/api'
+import { StorePinpointMap } from '../../components/navigation/StorePinpointMap'
+import { getProducts, updateTenantData } from '../../services/api'
+import { saveStoreToSQLite } from '../../services/sqlite'
 import { BUSINESS_PRESETS } from '../../services/businessTemplates'
 import { useAuth } from '../../hooks/useAuth'
 import { useTheme } from '../../hooks/useTheme'
@@ -36,9 +40,19 @@ import { sound } from '../../utils/sound'
 import { formatRupiah } from '../../utils/format'
 
 export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
-  const { tenant } = useAuth()
+  const { tenant, isAuthenticated, updateTenant } = useAuth()
   const { isDarkMode, toggleDarkMode } = useTheme()
   const { toast } = useToast()
+
+  // Ambil koordinat toko tersimpan bila ada
+  const savedStoreLoc = (() => {
+    try {
+      const raw = localStorage.getItem('navika_store_location')
+      return raw ? JSON.parse(raw) : null
+    } catch (e) {
+      return null
+    }
+  })()
 
   // State Pilihan Jenis Usaha Multi-Tenant: 'fnb' | 'retail' | 'laundry' | 'bakery' | 'service'
   const initialCategory = tenant?.business_category || 'fnb'
@@ -54,9 +68,92 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
     tagline: isCustomStore ? (tenant?.metadata?.tagline || preset.tagline) : preset.tagline,
     phone: isCustomStore ? (tenant?.metadata?.phone || preset.phone) : preset.phone,
     address: isCustomStore ? (tenant?.metadata?.address || preset.address) : preset.address,
-    lat: isCustomStore ? (tenant?.metadata?.lat || preset.lat) : preset.lat,
-    lng: isCustomStore ? (tenant?.metadata?.lng || preset.lng) : preset.lng,
+    lat: isCustomStore ? (Number(tenant?.metadata?.lat || tenant?.lat || savedStoreLoc?.coords?.lat) || preset.lat) : preset.lat,
+    lng: isCustomStore ? (Number(tenant?.metadata?.lng || tenant?.lng || savedStoreLoc?.coords?.lng) || preset.lng) : preset.lng,
     badge: preset.badge
+  }
+
+  // Modal Edit Katalog & Pinpoint Lokasi Toko
+  const [isEditCatalogOpen, setIsEditCatalogOpen] = useState(false)
+  const [editForm, setEditForm] = useState({
+    name: '',
+    tagline: '',
+    phone: '',
+    address: '',
+    promo_banner: '',
+    lat: -0.2285,
+    lng: 100.6345
+  })
+  const [savingCatalog, setSavingCatalog] = useState(false)
+
+  const openEditCatalogModal = () => {
+    sound.playNavClick()
+    setEditForm({
+      name: tenant?.name || activeStore.name,
+      tagline: tenant?.metadata?.tagline || activeStore.tagline,
+      phone: tenant?.metadata?.phone || activeStore.phone,
+      address: tenant?.metadata?.address || activeStore.address,
+      promo_banner: tenant?.metadata?.promo_banner || '',
+      lat: Number(tenant?.metadata?.lat || tenant?.lat || savedStoreLoc?.coords?.lat || activeStore.lat),
+      lng: Number(tenant?.metadata?.lng || tenant?.lng || savedStoreLoc?.coords?.lng || activeStore.lng)
+    })
+    setIsEditCatalogOpen(true)
+  }
+
+  const handleSaveCatalogEdit = async (e) => {
+    e.preventDefault()
+    if (!editForm.name.trim()) {
+      toast.warning('Nama toko wajib diisi.')
+      return
+    }
+    const latNum = Number(editForm.lat)
+    const lngNum = Number(editForm.lng)
+    if (Number.isNaN(latNum) || Number.isNaN(lngNum)) {
+      toast.error('Koordinat Latitude dan Longitude tidak valid.')
+      return
+    }
+
+    setSavingCatalog(true)
+    try {
+      const updated = {
+        ...tenant,
+        name: editForm.name.trim(),
+        lat: latNum,
+        lng: lngNum,
+        metadata: {
+          ...(tenant?.metadata || {}),
+          tagline: editForm.tagline.trim(),
+          phone: editForm.phone.trim(),
+          address: editForm.address.trim(),
+          promo_banner: editForm.promo_banner.trim(),
+          lat: latNum,
+          lng: lngNum
+        },
+        updated_at: new Date().toISOString()
+      }
+
+      await updateTenantData(updated)
+      await saveStoreToSQLite(updated)
+      updateTenant(updated)
+
+      localStorage.setItem(
+        'navika_store_location',
+        JSON.stringify({
+          coords: { lat: latNum, lng: lngNum },
+          coverageRadius: savedStoreLoc?.coverageRadius || 5,
+          updatedAt: new Date().toISOString()
+        })
+      )
+
+      setSelectedStoreKey(updated.business_category || 'fnb')
+      setIsEditCatalogOpen(false)
+      sound.playSuccessTing()
+      toast.success('Katalog & titik lokasi pinpoint toko berhasil disimpan!')
+    } catch (err) {
+      toast.error('Gagal menyimpan katalog: ' + err.message)
+    } finally {
+      setSavingCatalog(false)
+    }
   }
 
   const [products, setProducts] = useState([])
@@ -191,8 +288,8 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0f1013] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
       {/* Top Floating Navbar Pelanggan */}
-      <header className="sticky top-0 z-40 w-full bg-white/90 dark:bg-[#18191c]/90 backdrop-blur-md border-b-2 border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3 transition-colors shadow-xs">
-        <div className="flex items-center justify-between max-w-7xl mx-auto">
+      <header className="sticky top-0 z-40 w-full bg-white/90 dark:bg-[#14161b]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 py-3 transition-colors shadow-xs">
+        <div className="flex items-center justify-between w-full">
           <div className="flex items-center gap-3">
             <NavikaLogo size="sm" />
             <div className="hidden sm:block">
@@ -224,6 +321,19 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
               {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
             </button>
 
+            {/* Tombol Edit Katalog & Pinpoint Lokasi (Pemilik / Admin) */}
+            {isAuthenticated && (
+              <button
+                type="button"
+                onClick={openEditCatalogModal}
+                className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
+                title="Edit info katalog dan tentukan pinpoint lokasi toko di peta"
+              >
+                <Edit3 className="w-3.5 h-3.5" />
+                <span>Edit Katalog</span>
+              </button>
+            )}
+
             {/* Tombol Masuk Admin / Kembali */}
             {onBackToAdmin ? (
               <button
@@ -247,7 +357,7 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
       </header>
 
       {/* Main Content Showcase */}
-      <main className="flex-1 max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-6">
+      <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6">
         {/* Pengalih direktori multi-usaha */}
         <div className="p-4 rounded-3xl bg-white dark:bg-[#18191c] border-2 border-slate-300 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div className="flex items-center gap-3">
@@ -341,15 +451,27 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
             </div>
           </div>
 
-          {/* Sisi Kanan: Kartu Peta Digital Marketing (Lokasi Toko Fisik Payakumbuh) */}
-          <div className="lg:col-span-5 p-6 rounded-3xl bg-white dark:bg-[#18191c] border-2 border-slate-300 dark:border-slate-800 shadow-google-sm flex flex-col justify-between space-y-4">
+          {/* Sisi Kanan: Kartu Peta Lokasi Toko Fisik (Live Leaflet) */}
+          <div className="lg:col-span-5 p-6 rounded-3xl emboss-4d flex flex-col justify-between space-y-4">
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5 text-brand-600" />
                   Lokasi Toko Fisik
                 </span>
-                <Badge variant="brand" size="sm">Payakumbuh GPS</Badge>
+                <div className="flex items-center gap-1.5">
+                  {isAuthenticated && (
+                    <button
+                      type="button"
+                      onClick={openEditCatalogModal}
+                      className="px-2.5 py-1 rounded-lg bg-brand-600/15 hover:bg-brand-600/25 text-brand-700 dark:text-brand-300 border border-brand-500/30 text-[10px] font-bold flex items-center gap-1 transition-colors"
+                    >
+                      <MapPin className="w-3 h-3" />
+                      <span>Atur Pinpoint</span>
+                    </button>
+                  )}
+                  <Badge variant="brand" size="sm">Leaflet GPS</Badge>
+                </div>
               </div>
 
               <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
@@ -361,21 +483,14 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
               </p>
             </div>
 
-            {/* Mini Map Visual Preview */}
-            <div className="relative h-28 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 flex items-center justify-center text-center p-3">
-              <div 
-                className="absolute inset-0 opacity-40 bg-cover bg-center"
-                style={{ backgroundImage: `url('https://mt1.google.com/vt/lyrs=y&x=12771&y=8191&z=14')` }}
-              />
-              <div className="relative z-10 flex flex-col items-center gap-1">
-                <div className="w-7 h-7 rounded-full bg-brand-600 text-white flex items-center justify-center shadow-lg animate-bounce">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <span className="text-[11px] font-bold text-white drop-shadow">
-                  {activeStore.name}
-                </span>
-              </div>
-            </div>
+            {/* Live Leaflet Mini Map sesuai koordinat pinpoint toko */}
+            <StorePinpointMap
+              lat={activeStore.lat}
+              lng={activeStore.lng}
+              storeName={activeStore.name}
+              height="148px"
+              interactive={false}
+            />
 
             {/* Tombol Petunjuk Arah Google Maps */}
             <a
@@ -470,7 +585,7 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
               return (
                 <div
                   key={product.id}
-                  className="card-hover-interactive group relative rounded-3xl bg-white dark:bg-[#18191c] border-2 border-slate-300 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-400 p-4 sm:p-5 flex flex-col justify-between shadow-google-sm hover:shadow-xl space-y-4"
+                  className="emboss-4d card-hover-interactive group relative rounded-3xl p-4 sm:p-5 flex flex-col justify-between space-y-4"
                 >
                   {/* Top Header Card: Kategori Badge & Ikon / Foto */}
                   <div>
@@ -772,10 +887,178 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
         )}
       </AnimatePresence>
 
-      {/* Footer Copyright */}
+      {/* Modal Edit Katalog & Pinpoint Lokasi Toko */}
+      <AnimatePresence>
+        {isEditCatalogOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-slate-950/70 backdrop-blur-md"
+              onClick={() => setIsEditCatalogOpen(false)}
+            />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              className="relative z-10 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 rounded-3xl emboss-4d shadow-2xl space-y-4 text-slate-900 dark:text-white"
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                  <h3 className="font-black text-base flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-brand-500" />
+                    <span>Edit Katalog & Pinpoint Lokasi Toko</span>
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Klik atau geser pin di peta Leaflet untuk mengunci titik lokasi toko Anda.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsEditCatalogOpen(false)}
+                  className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <form onSubmit={handleSaveCatalogEdit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Nama Toko
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={editForm.name}
+                      onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                      className="w-full text-xs font-medium rounded-xl p-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Nomor WhatsApp Toko
+                    </label>
+                    <input
+                      type="text"
+                      value={editForm.phone}
+                      onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
+                      className="w-full text-xs font-medium rounded-xl p-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Tagline Katalog
+                    </label>
+                    <input
+                      type="text"
+                      value={editForm.tagline}
+                      onChange={(e) => setEditForm({ ...editForm, tagline: e.target.value })}
+                      className="w-full text-xs font-medium rounded-xl p-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Teks Banner Promo (Opsional)
+                    </label>
+                    <input
+                      type="text"
+                      value={editForm.promo_banner}
+                      onChange={(e) => setEditForm({ ...editForm, promo_banner: e.target.value })}
+                      placeholder="Contoh: Diskon 10% Hari Ini!"
+                      className="w-full text-xs font-medium rounded-xl p-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                    Alamat Lengkap Toko
+                  </label>
+                  <input
+                    type="text"
+                    value={editForm.address}
+                    onChange={(e) => setEditForm({ ...editForm, address: e.target.value })}
+                    className="w-full text-xs font-medium rounded-xl p-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-brand-500"
+                  />
+                </div>
+
+                {/* Peta Pinpoint Leaflet Interaktif */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-brand-500" />
+                      <span>Pinpoint Lokasi Toko (Leaflet)</span>
+                    </label>
+                    <span className="text-[11px] text-slate-400">Klik peta atau geser pin</span>
+                  </div>
+
+                  <StorePinpointMap
+                    lat={editForm.lat}
+                    lng={editForm.lng}
+                    storeName={editForm.name || 'Lokasi Toko'}
+                    height="250px"
+                    interactive={true}
+                    onChange={({ lat, lng }) => setEditForm((prev) => ({ ...prev, lat, lng }))}
+                  />
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="text-[11px] font-bold text-slate-500 block mb-1">Latitude</label>
+                      <input
+                        type="number"
+                        step="any"
+                        value={editForm.lat}
+                        onChange={(e) => setEditForm({ ...editForm, lat: e.target.value })}
+                        className="w-full text-xs font-mono font-bold rounded-xl p-2 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-brand-500"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-bold text-slate-500 block mb-1">Longitude</label>
+                      <input
+                        type="number"
+                        step="any"
+                        value={editForm.lng}
+                        onChange={(e) => setEditForm({ ...editForm, lng: e.target.value })}
+                        className="w-full text-xs font-mono font-bold rounded-xl p-2 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-brand-500"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+                  <button
+                    type="button"
+                    onClick={() => setIsEditCatalogOpen(false)}
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 border border-slate-300 dark:border-slate-700"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingCatalog}
+                    className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-black text-xs flex items-center gap-1.5 shadow-md disabled:opacity-60"
+                  >
+                    <Save className="w-4 h-4" />
+                    <span>{savingCatalog ? 'Menyimpan...' : 'Simpan Katalog & Pinpoint'}</span>
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Footer */}
       <footer className="mt-auto py-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">
         <p className="tracking-wide">
-          NAVIKA Platform (Navigasi • Niaga • Karya) &copy; 2026 Ari Suandi Putra.
+          NAVIKA — Navigasi • Niaga • Karya &copy; 2026
         </p>
         <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">
           Katalog Digital Toko & Sistem Dispatch Logistik Terpadu Payakumbuh, Sumatera Barat.

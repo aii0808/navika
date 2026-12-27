@@ -73,7 +73,7 @@ export const DocumentPrinterModal = ({
                     {tenant?.name || 'NAVIKA STORE & LOGISTIK'}
                   </h2>
                   <p className="text-xs text-slate-600 mt-0.5">
-                    Universal Micro-ERP & POS System (Navigasi • Niaga • Karya)
+                    Navigasi • Niaga • Karya
                   </p>
                   <p className="text-[11px] text-slate-500">
                     Karya: Ari Suandi Putra • Hub Operasional Terpadu
@@ -240,7 +240,7 @@ export const DocumentPrinterModal = ({
             <div className="max-w-xs mx-auto font-mono text-xs space-y-3 text-slate-800">
               <div className="text-center border-b border-dashed border-slate-400 pb-2">
                 <h4 className="font-black text-sm text-slate-900 uppercase">{tenant?.name || 'NAVIKA STORE'}</h4>
-                <p className="text-[10px] text-slate-600">Sistem Micro-ERP & POS Terpadu</p>
+                <p className="text-[10px] text-slate-600">Navigasi • Niaga • Karya</p>
                 <p className="text-[10px] text-slate-500 mt-1">{currentDateStr} • {new Date().toLocaleTimeString('id-ID')}</p>
               </div>
 

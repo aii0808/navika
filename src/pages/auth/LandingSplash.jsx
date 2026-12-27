@@ -25,14 +25,13 @@ export const LandingSplash = ({ onGetStarted, onLogin, onExploreCatalog }) => {
   const [isThemeModalOpen, setIsThemeModalOpen] = useState(false)
   const { themeColor, isDarkMode, toggleDarkMode, setThemeColor, themeOptions } = useTheme()
 
-  // Durasi Splash Screen Animatif & Suara Splash
+  // Durasi Splash Screen cepat & responsif
   useEffect(() => {
-    // Jalankan efek suara splash
     sound.playSplashSound()
 
     const timer = setTimeout(() => {
       setShowSplash(false)
-    }, 2400)
+    }, 850)
     return () => clearTimeout(timer)
   }, [])
 
@@ -54,10 +53,10 @@ export const LandingSplash = ({ onGetStarted, onLogin, onExploreCatalog }) => {
       <AnimatePresence>
         {showSplash && (
           <motion.div
-            initial={{ opacity: 1, backdropFilter: 'blur(30px)' }}
-            animate={{ opacity: 1, backdropFilter: 'blur(20px)' }}
+            initial={{ opacity: 1, backdropFilter: 'blur(24px)' }}
+            animate={{ opacity: 1, backdropFilter: 'blur(16px)' }}
             exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            transition={{ duration: 0.8, ease: 'easeInOut' }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
             className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white overflow-hidden"
           >
             {/* Grid Peta & Radar GPS Background */}
@@ -74,9 +73,9 @@ export const LandingSplash = ({ onGetStarted, onLogin, onExploreCatalog }) => {
 
             {/* Kontainer Logo & Branding Navika */}
             <motion.div
-              initial={{ scale: 0.8, opacity: 0, y: -20 }}
+              initial={{ scale: 0.85, opacity: 0, y: -12 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, type: 'spring', stiffness: 260 }}
+              transition={{ duration: 0.35, type: 'spring', stiffness: 320 }}
               className="flex flex-col items-center text-center p-6 z-10"
             >
               <NavikaLogo size="xl" showText={false} className="mb-4 drop-shadow-2xl" />
@@ -111,7 +110,7 @@ export const LandingSplash = ({ onGetStarted, onLogin, onExploreCatalog }) => {
                   className="absolute flex items-center gap-1 z-20"
                   initial={{ x: '-10%' }}
                   animate={{ x: '110%' }}
-                  transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
+                  transition={{ repeat: Infinity, duration: 1.0, ease: 'easeInOut' }}
                 >
                   <div className="p-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-lg border border-white/30 flex items-center gap-1">
                     <Truck className="w-5 h-5 animate-pulse" />
@@ -126,7 +125,7 @@ export const LandingSplash = ({ onGetStarted, onLogin, onExploreCatalog }) => {
                   className="absolute flex items-center gap-1 z-20"
                   initial={{ x: '-30%' }}
                   animate={{ x: '115%' }}
-                  transition={{ repeat: Infinity, duration: 1.8, delay: 0.4, ease: 'easeInOut' }}
+                  transition={{ repeat: Infinity, duration: 0.85, delay: 0.15, ease: 'easeInOut' }}
                 >
                   <div className="p-1.5 rounded-lg bg-amber-500 text-slate-950 shadow-md font-bold flex items-center">
                     <Bike className="w-4 h-4" />
@@ -211,7 +210,7 @@ export const LandingSplash = ({ onGetStarted, onLogin, onExploreCatalog }) => {
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-brand-500/30 text-brand-700 dark:text-brand-300 text-xs font-semibold shadow-sm">
             <Sparkles className="w-4 h-4 text-brand-600 dark:text-brand-400" />
-            <span>Sistem Universal Micro-ERP & POS Berbasis Navigasi + Niaga + Karya</span>
+            <span>Navigasi • Niaga • Karya</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15]">
@@ -298,13 +297,10 @@ export const LandingSplash = ({ onGetStarted, onLogin, onExploreCatalog }) => {
         </motion.div>
       </main>
 
-      {/* Footer dengan Copyright Ari Suandi Putra */}
+      {/* Footer */}
       <footer className="w-full max-w-7xl mx-auto px-6 py-6 text-center text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-white/5 z-10 space-y-1">
         <p className="font-bold text-slate-800 dark:text-slate-200">
-          © 2026 NAVIKA by Ari Suandi Putra (Navigasi • Niaga • Karya).
-        </p>
-        <p className="text-[11px] opacity-75">
-          Universal Micro-ERP & POS System. Hak Cipta Dilindungi Undang-Undang.
+          © 2026 NAVIKA — Navigasi • Niaga • Karya
         </p>
       </footer>
 

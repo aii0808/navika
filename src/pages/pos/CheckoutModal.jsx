@@ -166,7 +166,7 @@ export const CheckoutModal = ({ isOpen, onClose, onSuccess }) => {
           <div className="printable-area thermal-receipt p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-800 text-center font-mono text-xs text-slate-800 dark:text-slate-200 space-y-2.5 shadow-google-sm">
             <div className="border-b-2 border-dashed border-slate-300 dark:border-slate-700 pb-3">
               <h4 className="font-black text-base text-slate-900 dark:text-white uppercase">{tenant?.name || 'NAVIKA STORE'}</h4>
-              <p className="text-[11px] text-slate-500">{tenant?.metadata?.tagline || 'Universal Micro-ERP & POS System'}</p>
+              <p className="text-[11px] text-slate-500">{tenant?.metadata?.tagline || 'Navigasi • Niaga • Karya'}</p>
               <p className="text-[10px] text-slate-400 mt-0.5">{tenant?.metadata?.address || 'Kawasan Batang Agam, Payakumbuh'}</p>
               <p className="text-[10px] text-slate-400 mt-0.5">{new Date().toLocaleString('id-ID')}</p>
               <p className="text-[10px] font-bold text-brand-700 dark:text-brand-300 mt-1">NO: {completedTx.id}</p>

@@ -1,10 +1,11 @@
 import { create } from 'zustand'
 
 export const THEME_OPTIONS = [
+  { id: 'sapphire', name: 'Royal Sapphire Blue', hex: '#1d4ed8', category: 'Biru Mewah, Korporat & Eksklusif' },
   { id: 'burgundy', name: 'Royal Burgundy', hex: '#881337', category: 'Kemewahan & Eksklusif Modern' },
-  { id: 'emerald', name: 'Google Emerald / Green', hex: '#188038', category: 'Artisan Kafe & Segar Alami' },
+  { id: 'emerald', name: 'Artisan Emerald', hex: '#188038', category: 'Kafe Modern & Segar Alami' },
   { id: 'gold', name: 'Prestige Amber Gold', hex: '#b45309', category: 'Premium, Elegan & Hangat' },
-  { id: 'titanium', name: 'Google Slate / Charcoal', hex: '#3c4043', category: 'Clean Monokromatik Obsidian' },
+  { id: 'titanium', name: 'Obsidian Slate', hex: '#3c4043', category: 'Clean Monokromatik Minimalis' },
 ]
 
 export const useThemeStore = create((set, get) => {

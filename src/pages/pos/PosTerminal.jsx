@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
 import { 
   Search, 
   ShoppingCart, 
@@ -272,16 +271,14 @@ export const PosTerminal = ({ onPrintDocument }) => {
                 const inCart = items.find(i => i.id === prod.id)
 
                 return (
-                  <motion.div
+                  <div
                     key={prod.id}
-                    whileHover={{ y: -3, transition: { type: 'spring', stiffness: 350 } }}
-                    whileTap={{ scale: 0.97 }}
                     onClick={() => !isOutOfStock && handleProductClick(prod)}
                     className={`
-                      relative p-4 rounded-2xl edge-card card-hover-interactive bg-white dark:bg-slate-900/90 flex flex-col justify-between 
-                      cursor-pointer select-none transition-all border-2
-                      ${inCart ? 'border-brand-500 ring-2 ring-brand-500/30' : 'border-slate-300 dark:border-slate-800'}
-                      ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-slate-100 dark:bg-slate-950' : 'hover:border-brand-500'}
+                      relative p-4 rounded-2xl emboss-4d edge-card card-hover-interactive flex flex-col justify-between 
+                      cursor-pointer select-none
+                      ${inCart ? 'border-brand-500 ring-2 ring-brand-500/30' : ''}
+                      ${isOutOfStock ? 'opacity-50 cursor-not-allowed' : ''}
                     `}
                   >
                     {inCart && (
@@ -333,7 +330,7 @@ export const PosTerminal = ({ onPrintDocument }) => {
                         <Plus className="w-3.5 h-3.5" />
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 )
               })}
             </div>
