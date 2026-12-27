@@ -181,7 +181,7 @@ export const Sidebar = ({ isOpen, onClose, activePage, onNavigate, isCollapsed =
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={onClose}
-              className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"
+              className="fixed inset-0 bg-slate-950/60"
             />
             <motion.div
               initial={{ x: -280 }}

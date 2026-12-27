@@ -1,4 +1,5 @@
 import React from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { LogOut, ShieldAlert, X } from 'lucide-react'
 import { Button } from './Button'
@@ -6,10 +7,12 @@ import { sound } from '../../utils/sound'
 
 // Modal konfirmasi keluar dengan latar belakang blur & alert elegan
 export const LogoutConfirmModal = ({ isOpen, onCancel, onConfirm, user }) => {
-  return (
+  if (typeof document === 'undefined') return null
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
           {/* Backdrop blur penuh */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -89,6 +92,7 @@ export const LogoutConfirmModal = ({ isOpen, onCancel, onConfirm, user }) => {
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }

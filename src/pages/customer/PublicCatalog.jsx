@@ -288,7 +288,7 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0f1013] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
       {/* Top Floating Navbar Pelanggan */}
-      <header className="sticky top-0 z-40 w-full bg-white/90 dark:bg-[#14161b]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 py-3 transition-colors shadow-xs">
+      <header className="sticky top-0 z-40 w-full bg-white dark:bg-[#14161b] border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 py-3 transition-colors shadow-xs">
         <div className="flex items-center justify-between w-full">
           <div className="flex items-center gap-3">
             <NavikaLogo size="sm" />
@@ -751,12 +751,12 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
       {/* Modal konfirmasi pesanan WhatsApp */}
       <AnimatePresence>
         {isOrderModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"
+              className="fixed inset-0 bg-slate-950/60"
               onClick={() => setIsOrderModalOpen(false)}
             />
 
@@ -890,12 +890,12 @@ export const PublicCatalog = ({ onBackToAdmin, onLoginClick }) => {
       {/* Modal Edit Katalog & Pinpoint Lokasi Toko */}
       <AnimatePresence>
         {isEditCatalogOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-slate-950/70 backdrop-blur-md"
+              className="fixed inset-0 bg-slate-950/60"
               onClick={() => setIsEditCatalogOpen(false)}
             />
 

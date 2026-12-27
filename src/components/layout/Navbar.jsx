@@ -34,7 +34,7 @@ export const Navbar = ({
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#14161b]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 py-3 text-slate-900 dark:text-slate-100 transition-colors shadow-sm">
+    <header className="sticky top-0 z-40 w-full bg-white dark:bg-[#14161b] border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 py-3 text-slate-900 dark:text-slate-100 transition-colors shadow-sm">
       <div className="flex items-center justify-between w-full">
         {/* Brand & Camera-Flash Burger Menu */}
         <div className="flex items-center gap-3">
